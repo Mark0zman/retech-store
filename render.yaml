@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: retech-preview
+    runtime: python
+    plan: free
+    buildCommand: python -m zipfile -e retech-store.zip . && cd retech-store && pip install -r requirements.txt
+    startCommand: cd retech-store && gunicorn --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SHOP_NAME
+        value: RETECH
+      - key: SHOP_PHONE
+        value: "+995 5XX XX XX XX"
+      - key: SHOP_EMAIL
+        value: hello@example.ge
+      - key: SHOP_ADDRESS
+        value: "თბილისი, საქართველო"
+      - key: COOKIE_SECURE
+        value: "true"
